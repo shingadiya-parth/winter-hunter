@@ -1,0 +1,30 @@
+name: Winter Hunter Daily Sync
+
+on:
+  schedule:
+    # Runs daily at 08:00 AM IST (02:30 AM UTC)
+    - cron: '30 2 * * *'
+  workflow_dispatch: # Allows manual run anytime
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run daily heartbeat & check secrets
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+        run: |
+          echo "Winter Hunter automation heartbeat OK"
+          echo "Gemini key configured: $( [ -n "$GEMINI_API_KEY" ] && echo 'YES' || echo 'NO' )"
+          echo "Firebase key configured: $( [ -n "$FIREBASE_SERVICE_ACCOUNT" ] && echo 'YES' || echo 'NO' )"
+          echo "Pinterest token configured: $( [ -n "$PINTEREST_ACCESS_TOKEN" ] && echo 'YES' || echo 'PENDING' )"
