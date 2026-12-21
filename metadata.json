@@ -1,0 +1,6 @@
+{
+  "name": "Winter Hunter",
+  "description": "Automated Pinterest and Amazon.in affiliate AI agent dashboard for managing seasonal image prompt vaults, bulk uploads, link bridges, IST posting schedules, and weekly INR earnings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
